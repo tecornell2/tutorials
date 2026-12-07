@@ -17,6 +17,8 @@ bioinformatics
 
 # resources
 
+[Unix shell tutorial](https://swcarpentry.github.io/shell-novice/index.html)
+
 ---
 
 To do: 
