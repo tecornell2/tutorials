@@ -15,8 +15,14 @@ bioinformatics
 └── set_up_cmd
 ```
 
+# resources
+
+---
+
 To do: 
 - upload genome assembly plot scripts
 - Kraken2 tutorial
 - GENESPACE tutorial
 - blobtoolkit snail plot
+- EEMS
+- Anaconda
