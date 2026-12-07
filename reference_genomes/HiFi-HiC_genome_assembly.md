@@ -304,7 +304,9 @@ bbstats.sh in=Pegre-CLP3001_assembled_blood_hic.bp.p_ctg.fasta out=Pegre-CLP3001
 ```
 
  ---
- Notes
+ ## Full script
+
+Notes
  #### 0.1 Concatenate 
 If you are combining data from multiple runs, you can concatenate the reads into one file for the subsequent analyses. 
   HiFi Example
