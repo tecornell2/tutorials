@@ -25,4 +25,23 @@ awk '$6 > 0.48' kinship.kin0
 
 #### KING scale
 
+| Relationship  |  Degree | PIHAT | KING kinship |
+| -------- | ------- | -------- | ------- |
+| Unrelated |	- | 0	|  0 |
+| Parent–offspring | 1st | 0.5 | 0.25 |
+| Full siblings | 1st	| 0.5	| 0.25 |
+| Half-siblings | 2nd | 0.25 | 0.125 |
+| Grandparent–grandchild | 2nd | 0.25	| 0.125 |
+| Uncle/aunt–niece/nephew	| 2nd | 0.25 | 0.125 |
+| First cousins	| 3rd |	0.125	| 0.0625 |
+| Identical (MZ) twins (or duplicate DNA sample) | - | 1 | 0.5 |
+
+---
+
 Documentation: https://www.kingrelatedness.com/manual.shtml
+
+Tutorial: https://cloufield.github.io/GWASTutorial/04_Data_QC/#ibd-pi_hat-kinship-coefficient 
+
+Citations
+
+Manichaikul, A., Mychaleckyj, J. C., Rich, S. S., Daly, K., Sale, M., & Chen, W. M. (2010). Robust relationship inference in genome-wide association studies. Bioinformatics, 26(22), 2867-2873.
