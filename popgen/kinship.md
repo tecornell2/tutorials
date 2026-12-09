@@ -44,7 +44,7 @@ awk '$6 > 0.48' kinship.kin0
 #### KING scale
 
 The KING values are scaled to 0.5 (instead of 1) being identical twins. These are ideal values and real samples with be near these values. 
-
+"It is conventional to use a cutoff of ~0.354 (the geometric mean of 0.5 and 0.25) to screen for monozygotic twins and duplicate samples, ~0.177 to add first-degree relations, etc." (https://www.cog-genomics.org/plink/2.0/distance)
 | Relationship  |  Degree | PIHAT | KING kinship |
 | -------- | ------- | -------- | ------- |
 | Unrelated |	- | 0	|  0 |
