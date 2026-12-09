@@ -29,6 +29,15 @@ This generates a table of estimated kinship (`kinship.kin0`) among the samples. 
 ```
 awk '$6 > 0.48' kinship.kin0
 # #IID1	IID2	NSNP	HETHET	IBS0	KINSHIP
+# EEL32	EEL18	330848	0.0407831	0	0.484279
+```
+
+```
+# although not advised by the KING manual, an LD pruned (r2=0.5 10kb window) and
+#     MAF filtered (maf > 0.05) dataset still identified the same samples in a whole genome dataset
+
+awk '$6 > 0.48' kinship.kin0
+# #IID1	IID2	NSNP	HETHET	IBS0	KINSHIP
 # EEL32	EEL18	20299	0.260407	0	0.493962
 ```
 
