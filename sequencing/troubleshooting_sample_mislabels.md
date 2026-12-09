@@ -5,21 +5,21 @@ If you have plotted your population of samples and find discrepancies in phyloge
 Here is what the sample has (likely) gone through already:
 1. DNA extraction, library preparation and sequencing
 3. Demutiplexing
-4. Trimming, concatenating, and aligning reads
+4. Trimming, (maybe) concatenating, and aligning reads to a reference
 
 So, let's retrace our steps, starting at the beginning.
 
 ---
 
 ### 0. Note patterns in phylogeny or admixture
-Before reviewing 
+Before tracing your steps, note the 'problem' samples and any associations you can make based on the analyses you have run.
 
 ### 1. Review lab notes
-Are there multiple 'problem' samples from the same batch/day? 
+Are there multiple 'problem' samples from the same batch/day?
 
 ### 2. Review sequencing sample sheet
-Are barcodes switched?
-Are there many Undetermined reads?
+Are barcodes switched? Do barcodes on the sample sheet match your lab notes?
+Are there many Undetermined reads? 
 
 ### 3. Rerun bioinformatic steps a-fresh
 If all previous checks have been verified, use the raw .fastq files and redo your pipeline. Check intermediary steps in your pipeline(s) for mixups.
