@@ -15,7 +15,7 @@ bcftools view -s ^SCHREY004,SCHREY104,SCHREY152,SCHREY176 --force-samples \
   wgs89.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz
 ```
 
-## Prepare a .vcf file
+## Generate a kinship matrix
 ```
 # load plink2
 module load plink
@@ -60,7 +60,7 @@ The KING values are scaled to 0.5 (instead of 1) being identical twins. These ar
 | First cousins	| 3rd |	0.125	| 0.0625 |
 | Identical (MZ) twins (or duplicate DNA sample) | - | 1 | 0.5 |
 
-### Plotting
+## Plot a heatmap
 
 ```
 
