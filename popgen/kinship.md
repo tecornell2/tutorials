@@ -1,0 +1,18 @@
+# Kinship
+
+Kinship coefficients use identity by descent (IBD) to identify shared segments of DNA between samples. One method to delineate first and second-degree relationships in our samples is using the KING-robust kinship estimator, 
+implemented in PLINK2.0. A dataset of several populations does not have to be paritioned to run this comparison.
+```
+plink2 --vcf wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz --make-pgen \
+  --out wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20
+
+plink2 --pfile wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20 --make-king-table --out kinship
+```
+
+This generates a table of estimated kinship (`kinship.kin0`) among the samples. PLINK2 has additional flags for filtering out samples above a threshold of kinship. Alternatively, the kinship coefficients above a threshold can be identfied and printed in the terminal using `awk`
+
+```
+awk '$6 > 0.48' kinship.kin0
+# #IID1	IID2	NSNP	HETHET	IBS0	KINSHIP
+# EEL32	EEL18	20299	0.260407	0	0.493962
+```
