@@ -32,6 +32,8 @@ awk '$6 > 0.48' kinship.kin0
 
 #### KING scale
 
+The KING values are scaled to 0.5 (instead of 1) being identical twins. These are ideal values and real samples with be near these values. 
+
 | Relationship  |  Degree | PIHAT | KING kinship |
 | -------- | ------- | -------- | ------- |
 | Unrelated |	- | 0	|  0 |
