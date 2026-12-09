@@ -9,6 +9,8 @@ bioinformatics
 │	├── genome_annotation
 │	└── scripts
 │		└── x
+├── sequencing
+│	└── troubleshooting_sample_mislabels
 │
 ├── git_how-to
 └── set_up_cmd
