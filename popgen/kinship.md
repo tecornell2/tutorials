@@ -4,6 +4,13 @@ Kinship coefficients use identity by descent (IBD) to identify shared segments o
 implemented in PLINK2.0. A dataset of several populations does not have to be paritioned to run this comparison. However, the input dataset should be 1) filtered for genotype missingness 2) not pruned for linkage disequilibrium and 3) not filtered by minor allele frequency
 
 ```
+# remove outgroup samples
+bcftools view -s ^SCHREY004,SCHREY104,SCHREY152,SCHREY176 --force-samples \
+  -Oz -o wgs89.noout.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz \
+  wgs89.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz
+```
+
+```
 # load plink2
 module load plink
 
