@@ -1,30 +1,37 @@
 ## Help! I think a sample was mislabelled.
 
-If you have plotted your samples and find discrepancies, this could be due to sample mislabelling or similar mistakes. 
+If you have plotted your population of samples and find discrepancies in phylogenetic relationships, this could be due to sample mislabelling.
 
 Here is what the sample has (likely) gone through already:
 1. DNA extraction, library preparation and sequencing
 3. Demutiplexing
 4. Trimming, concatenating, and aligning reads
 
-So, let's start at the beginning.
+So, let's retrace our steps, starting at the beginning.
 
 ---
 
-### Review lab notes
-Are there multiple misidentified samples from the same batch/day?
+### 0. Note patterns in phylogeny or admixture
+Before reviewing 
 
-### Review sequencing sample sheet
+### 1. Review lab notes
+Are there multiple 'problem' samples from the same batch/day? 
+
+### 2. Review sequencing sample sheet
 Are barcodes switched?
 Are there many Undetermined reads?
 
-### Rerun bioinformatic steps a-fresh
+### 3. Rerun bioinformatic steps a-fresh
 If all previous checks have been verified, use the raw .fastq files and redo your pipeline. Check intermediary steps in your pipeline(s) for mixups.
 
-### Testing for duplicates, replicates, or kinship
 
-#### Compare sequence content of 2 sequence files
-In this situation, I believe a sample was mislabelled. But, I cannot use the header information because the sequences were produced using different methods and libraries. 
+
+
+
+## Testing for duplicates, replicates, or kinship
+
+#### Compare sequence content of 2 sequence files 
+In this situation, I believe a sample was mislabelled, sequencing a sample that I already have DNA sequence data for. But, I cannot use the header information because the sequences were produced using different methods and libraries. 
 To compare the sequence content, I can reduce the DNA sequences into 'sketches' and look at pairwise distances.
 
 ```
