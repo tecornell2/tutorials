@@ -5,13 +5,17 @@ implemented in PLINK2.0.
 
 A dataset of several populations does not have to be paritioned to run this comparison. However, the input dataset should be 1) filtered for genotype missingness (ideally 5-10%) 2) not pruned for linkage disequilibrium and 3) not filtered by minor allele frequency
 
+
+## Prepare a .vcf file
 ```
+# filtered for GQ score (> 20), depth (10 < x < 50), and biallelic SNPs
 # remove outgroup samples
 bcftools view -s ^SCHREY004,SCHREY104,SCHREY152,SCHREY176 --force-samples \
   -Oz -o wgs89.noout.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz \
   wgs89.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz
 ```
 
+## Prepare a .vcf file
 ```
 # load plink2
 module load plink
@@ -55,6 +59,12 @@ The KING values are scaled to 0.5 (instead of 1) being identical twins. These ar
 | Uncle/aunt–niece/nephew	| 2nd | 0.25 | 0.125 |
 | First cousins	| 3rd |	0.125	| 0.0625 |
 | Identical (MZ) twins (or duplicate DNA sample) | - | 1 | 0.5 |
+
+### Plotting
+
+```
+
+```
 
 ---
 
