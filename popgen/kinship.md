@@ -1,11 +1,17 @@
 # Kinship
 
-Kinship coefficients use identity by descent (IBD) to identify shared segments of DNA between samples. One method to delineate first and second-degree relationships in our samples is using the KING-robust kinship estimator, 
-implemented in PLINK2.0. A dataset of several populations does not have to be paritioned to run this comparison.
+Kinship coefficients use identity by descent (IBD) to identify shared segments of DNA between samples. One method to delineate first and second-degree relationships (ie. parents, siblings) in sequenced samples is using the KING-robust kinship estimator, 
+implemented in PLINK2.0. A dataset of several populations does not have to be paritioned to run this comparison. However, the input dataset should be 1) filtered for genotype missingness 2) not pruned for linkage disequilibrium and 3) not filtered by minor allele frequency
+
 ```
+# load plink2
+module load plink
+
+# generate a psam file from the .vcf file
 plink2 --vcf wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz --make-pgen \
   --out wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20
 
+# run KING
 plink2 --pfile wgs89.noout.prune05.maf05.10FMISS.minDP10.maxDP50.GQ20 --make-king-table --out kinship
 ```
 
@@ -16,3 +22,7 @@ awk '$6 > 0.48' kinship.kin0
 # #IID1	IID2	NSNP	HETHET	IBS0	KINSHIP
 # EEL32	EEL18	20299	0.260407	0	0.493962
 ```
+
+#### KING scale
+
+Documentation: https://www.kingrelatedness.com/manual.shtml
