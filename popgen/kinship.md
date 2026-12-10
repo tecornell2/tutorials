@@ -61,8 +61,12 @@ The KING values are scaled to 0.5 (instead of 1) being identical twins. These ar
 | Identical (MZ) twins (or duplicate DNA sample) | - | 1 | 0.5 |
 
 ## Plot a heatmap
+Plot in R
 
 ```
+library(tidyverse)
+library(ggplot2)
+
 ## import table
 kinship <- read_tsv("/Users/tecorn/Documents/R/local_data/kinship.kin0") %>%
   select(IID1, IID2, KINSHIP)
