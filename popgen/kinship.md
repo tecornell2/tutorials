@@ -63,7 +63,74 @@ The KING values are scaled to 0.5 (instead of 1) being identical twins. These ar
 ## Plot a heatmap
 
 ```
+## import table
+kinship <- read_tsv("/Users/tecorn/Documents/R/local_data/kinship.kin0") %>%
+  select(IID1, IID2, KINSHIP)
 
+# list of all sampleIDs with no dups
+all_ids <- unique(c(kinship$IID1, kinship$IID2))
+
+## convert to symmetric square matrix
+kin_matrix <- matrix(0, nrow = length(all_ids), ncol = length(all_ids),
+                  dimnames = list(all_ids, all_ids))
+diag(kin_matrix) <- 0.5
+
+for (i in seq_len(nrow(kinship))) {
+  a <- kinship$IID1[i]
+  b <- kinship$IID2[i]
+  k <- kinship$KINSHIP[i]
+  kin_matrix[a, b] <- k
+  kin_matrix[b, a] <- k
+}
+
+## order samples by hierarchical clustering
+kin_dist <- as.dist(0.5 - pmin(kin_matrix, 0.5))
+ord <- hclust(kin_dist, method = "average")$order
+id_order <- rownames(kin_matrix)[ord]
+
+## convert to long format for ggplot2
+kin_long <- as.data.frame(as.table(kin_matrix)) %>%
+  set_names(c("ID1", "ID2", "freq")) %>%
+  mutate(
+    ID1 = factor(ID1, levels = id_order),
+    ID2 = factor(ID2, levels = rev(id_order))
+  )
+
+
+## plot heatmap
+ggplot(kin_long, aes(x = ID1, y = ID2, fill = freq)) +
+  geom_tile() +
+  scale_fill_gradient2(
+    low = "#2b8cbe",
+    mid = "#f7fbff",
+    high = "#b2182b",
+    midpoint = 0,
+    limits = c(min(kin_long$freq, na.rm = TRUE), 0.5),
+    breaks = c(0, 0.125, 0.25, 0.5),
+    name = "KING\nKinship"
+  ) +
+  coord_fixed() +
+  labs(
+    title = "KING Kinship Matrix Heatmap",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7),
+    axis.text.y = element_text(size = 7),
+    panel.grid = element_blank()
+  )
+
+## plot histogram
+ggplot(kin_long, aes(x = freq)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of Pairwise Kinship Coefficients",
+    x = "Kinship Coefficient",
+    y = "Number of Pairs (each pair counted twice)"
+  ) +
+  theme_minimal()
 ```
 
 ---
