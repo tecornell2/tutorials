@@ -4,6 +4,9 @@ Bioinformatic tutorials
 ```sh
 bioinformatics
 │
+├── popgen
+│	├── Fst
+│	└── kinship
 ├── reference_genomes
 │	├── HiFi-Hi-C_genome_assembly
 │	├── genome_annotation
