@@ -3,12 +3,13 @@
 Kinship coefficients use identity by descent (IBD) to identify shared segments of DNA between samples. One method to delineate first and second-degree relationships (ie. parents, siblings) in sequenced samples is using the KING-robust kinship estimator, 
 implemented in PLINK2.0. 
 
-A dataset of several populations does not have to be paritioned to run this comparison. However, the input dataset should be 1) filtered for genotype missingness (ideally 5-10%) 2) not pruned for linkage disequilibrium and 3) not filtered by minor allele frequency
+A dataset of several populations does not have to be paritioned to run this comparison. However, the input dataset should be 1) filtered for genotype missingness 2) not pruned for linkage disequilibrium and 3) not filtered by minor allele frequency
 
 
 ## Prepare a .vcf file
 ```
 # filtered for GQ score (> 20), depth (10 < x < 50), and biallelic SNPs
+# reduced variant sites to max of 10% missingness
 # remove outgroup samples
 bcftools view -s ^SCHREY004,SCHREY104,SCHREY152,SCHREY176 --force-samples \
   -Oz -o wgs89.noout.10FMISS.minDP10.maxDP50.GQ20.biallelic.snps.tags.vcf.gz \
