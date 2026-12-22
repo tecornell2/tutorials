@@ -4,9 +4,11 @@ Sparse non-negative factorization (sNMF) is a method used to estimates ancestry 
 but computationally less intensive. sNMF algorithms use non-negative factorization and least-squares optimization, and they allow for departures from traditional 
 population genetic assumptions.
 
-1. Hard filter input .vcf file for biallelic SNPs, pruned for linkage disequilibrium and filtered for minor allele frequency, genotypes missingness, and depth. This can be done using command-line tools such as PLINK2.0, vcftools, or bcftools.
+1. **Prepare .vcf file**
 
-2. Run sNMF to determine K-cluster
+Hard filter input .vcf file for biallelic SNPs, pruned for linkage disequilibrium and filtered for minor allele frequency, genotypes missingness, and depth. This can be done using command-line tools such as PLINK2.0, vcftools, or bcftools.
+
+3. **Run sNMF to determine K-cluster**
 ```sh
 module load r
 module load anaconda3/2023.09-0
@@ -17,13 +19,13 @@ Rscript sNMF_model2.1.R --cpus 8 subset.recode.vcf 10
 ```
 Read output .pdf
 
-3. Generate the Map Mixture files
+3. **Generate the Map Mixture files**
 ```sh
 # Rscript Make_MapMixture_Files2.R <.snmfProject file> <optimal K_val> <popmap .txt file>
 Rscript ../../Make_MapMixture_Files2.R *.snmfProject 5 popmap_geog_subset.txt
 ```
 
-5. Run plotting script
+5. **Plot admixture**
 ```sh
 Rscript ../../MapMixture3.R Admixture_Dataframe.csv \
   sites_subset.csv -p colors.txt -s site_order.txt -f both --outfile map3.pdf
